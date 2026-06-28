@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReviewMeMud</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>ReviewMeMud</h1>
+        <p id="vod-name">Choose a VOD to start reviewing deaths.</p>
+      </div>
+      <div class="actions">
+        <button id="choose-vod" type="button">Choose VOD</button>
+        <button id="scan-vod" type="button" disabled>Scan</button>
+      </div>
+    </header>
+
+    <section id="dependency-panel" class="dependency-panel">
+      <span id="dependency-summary">Checking scanner dependencies...</span>
+      <button id="refresh-deps" type="button">Refresh</button>
+    </section>
+
+    <section class="workspace">
+      <section class="player-panel">
+        <video id="vod-player" controls preload="metadata"></video>
+        <div id="timeline" class="timeline"></div>
+        <div class="status-row">
+          <span id="status">No VOD selected</span>
+          <span id="death-count">0 deaths</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Deaths</h2>
+          <button id="cancel-scan" type="button" disabled>Cancel</button>
+        </div>
+        <div id="death-list" class="death-list"></div>
+        <pre id="scan-log" class="scan-log"></pre>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

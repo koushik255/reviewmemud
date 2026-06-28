@@ -3,6 +3,10 @@ __pycache__/
 *.py[cod]
 
 .venv/
+node_modules/
+dist/
+release/
+out/
 
 vod.mp4
 *.mp4

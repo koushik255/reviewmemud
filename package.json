@@ -1,0 +1,45 @@
+{
+  "name": "reviewmemud",
+  "version": "0.1.0",
+  "description": "Desktop VOD death review tool for Valorant recordings.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "verify": "node scripts/verify-app.js",
+    "package:win": "electron-builder --win dir --x64",
+    "package:win-arm64": "electron-builder --win dir --arm64",
+    "package:win-installer": "electron-builder --win nsis --x64",
+    "package:mac": "electron-builder --mac",
+    "package:dir": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.reviewmemud.app",
+    "productName": "ReviewMeMud",
+    "asar": false,
+    "files": [
+      "electron/**/*",
+      "scripts/**/*",
+      "detect_killfeed.py",
+      "killfeed_crop_config.json",
+      "templates/**/*",
+      "pyproject.toml",
+      "uv.lock",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "win": {
+      "target": "dir"
+    },
+    "mac": {
+      "target": "dmg",
+      "identity": null
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.5.0",
+    "electron-builder": "^26.0.12"
+  }
+}

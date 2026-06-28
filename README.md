@@ -1,69 +1,125 @@
-# Valorant Kill Feed Detector
+# ReviewMeMud
 
-This project analyzes `vod.mp4` using the locked top-right kill-feed crop in
-`killfeed_crop_config.json`.
+ReviewMeMud is an Electron desktop app for scanning full Valorant VODs and
+jumping straight to detected deaths. The desktop app plays the selected video
+directly from disk and runs the Python detector in the background.
 
-## Setup
+## Windows Requirements
 
-Use `uv` for all Python dependencies:
+Install these on the Windows device that will run the app:
+
+- Node.js 20 or newer
+- Python 3.11 or newer
+- `uv`, recommended for Python dependency setup
+- `ffmpeg` and `ffprobe`
+
+Recommended Windows install commands:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Python.Python.3.12
+winget install astral-sh.uv
+winget install Gyan.FFmpeg
+```
+
+Close and reopen PowerShell after installing these so `node`, `npm`, `uv`,
+`python`, `ffmpeg`, and `ffprobe` are available on `PATH`.
+
+## First Run On Windows
+
+From the project folder:
 
 ```bash
 uv sync
+npm install
+npm run verify
 ```
 
-## Scan For Kill-Feed Activity
+Then start the desktop app:
 
 ```bash
-uv run python detect_killfeed.py scan
+npm start
 ```
 
-Outputs:
+Use **Choose VOD**, select a full match recording, then press **Scan**. When
+the scan finishes, the death list and timeline markers appear next to the
+video player.
 
-- `killfeed_output/killfeed_activity.csv`: likely kill-feed moments.
-- `killfeed_output/review/*.png`: cropped review images around detected activity.
-- `killfeed_output/review_contact_sheet.jpg`: a grid of the review images.
-- `killfeed_output/death_timestamps.csv`: death events after a `Me` template is provided.
-- A local VOD viewer, usually at `http://127.0.0.1:8000/`, with death
-  markers on the timeline and a clickable timestamp list.
+The app checks for `uv` or Python, `ffmpeg`, and `ffprobe` at startup and
+disables scanning until the backend is ready. Scan output and `uv` runtime
+files are stored in the app user-data directory, not beside the installed app
+files.
 
-## Legacy OCR Scan
+## Build On Windows
 
-The older `scan` command still exists for kill-feed activity review and OCR
-experiments:
+Build an unpacked Windows app:
 
 ```bash
-uv run python detect_killfeed.py scan
+npm run package:win
 ```
 
-For normal death detection, prefer the faster `scan-seconds` command below.
+The output is:
 
-## Fast Death Scan
+```text
+dist/win-unpacked/ReviewMeMud.exe
+```
 
-This mode streams one cropped kill-feed band per second from `ffmpeg` directly
-into Python, then matches the learned right-side `Me` badge template. It does
-not run OCR or write frame images by default.
+Build a Windows installer:
 
 ```bash
-uv run python detect_killfeed.py scan-seconds
+npm run package:win-installer
+```
+
+For Windows ARM64:
+
+```bash
+npm run package:win-arm64
+```
+
+## Development On macOS
+
+You can run the Electron app on macOS for development:
+
+```bash
+uv sync
+npm install
+npm run verify
+npm start
+```
+
+You do not need to build the Windows app on macOS. If you do want to check the
+cross-build output, `npm run package:win` creates an unpacked Windows x64 app,
+but the `.exe` cannot be run on macOS.
+
+## Troubleshooting
+
+If `npm run verify` fails on Windows:
+
+- Missing `ffmpeg` or `ffprobe`: install FFmpeg and reopen PowerShell.
+- Missing `uv`: install `uv`, or install Python packages manually.
+- Missing Python modules without `uv`: run `pip install numpy opencv-python`.
+- App opens but Scan is disabled: click **Refresh** in the dependency status
+  bar after fixing the missing tool.
+
+If video playback fails, use an MP4 recording encoded with H.264/AAC. Electron
+can play common MP4 files directly from disk.
+
+## CLI Scanner
+
+The Electron app uses this command internally:
+
+```bash
+uv run python detect_killfeed.py scan-seconds --video vod.mp4 --summary-json
 ```
 
 Outputs:
 
 - `killfeed_second_output/death_timestamps.csv`: detected death timestamps.
 - `killfeed_second_output/death_timestamps.json`: same data as JSON.
-- A local VOD viewer, usually at `http://127.0.0.1:8000/`, with death
-  markers on the timeline and a clickable timestamp list. Press `Ctrl-C` in
-  the terminal to stop it.
 
 Optional debug flags:
 
 ```bash
-# Write timestamps only and do not start the local viewer.
-uv run python detect_killfeed.py scan-seconds --no-viewer
-
-# Start the viewer on a specific port.
-uv run python detect_killfeed.py scan-seconds --viewer-port 8080
-
 # Save review images for detected deaths.
 uv run python detect_killfeed.py scan-seconds --save-review
 
@@ -90,4 +146,3 @@ crop=360:320:900:20
 ```
 
 That came from `killfeed_crops_vertical/killfeed_vertical_tall_360x320.png`.
-# reviewmemud
