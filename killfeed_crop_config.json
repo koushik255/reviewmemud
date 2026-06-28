@@ -1,0 +1,15 @@
+{
+  "video": "vod.mp4",
+  "source_resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "selected_crop": {
+    "name": "killfeed_vertical_tall_360x320",
+    "x": 900,
+    "y": 20,
+    "width": 360,
+    "height": 320
+  },
+  "sample_image": "killfeed_crops_vertical/killfeed_vertical_tall_360x320.png"
+}
